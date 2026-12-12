@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>bringdealflow</title>
-  <meta name="description" content="Sales calls worth your time, booked for you, free for 30 days to see the quality.">
-  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Sales calls, booked for you. Get your first five sales calls free.">
+  <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
@@ -13,116 +13,33 @@
   <link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <style>
-    @font-face {
-      font-family: "Newsreader";
-      src: url("/fonts/newsreader.woff2") format("woff2");
-      font-weight: 200 800;
-      font-style: normal;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: "Inter";
-      src: url("/fonts/inter.woff2") format("woff2");
-      font-weight: 100 900;
-      font-style: normal;
-      font-display: swap;
-    }
-
-    :root {
-      --ink: #f3ede3;
-      /* 1 unit = 1px of the 1122px-wide reference composition */
-      --u: clamp(0.34px, calc(100vw / 1122), 0.7px);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html, body { background: #000; }
-
-    body {
-      color: var(--ink);
-      min-height: 100svh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding-bottom: 9.6svh;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-
-    main {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-    }
-
-    .logo {
-      display: block;
-      width: calc(var(--u) * 98);
-      height: calc(var(--u) * 112);
-      margin-bottom: calc(var(--u) * 59);
-    }
-
-    h1 {
-      font-family: "Newsreader", Georgia, "Times New Roman", serif;
-      font-weight: 400;
-      font-size: calc(var(--u) * 56.8);
-      line-height: calc(var(--u) * 62);
-      letter-spacing: 0;
-      font-optical-sizing: auto;
-      white-space: nowrap;
-    }
-
-    .btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: calc(var(--u) * 18);
-      width: calc(var(--u) * 344);
-      height: calc(var(--u) * 73);
-      margin-top: calc(var(--u) * 97);
-      border: calc(var(--u) * 2) solid var(--ink);
-      border-radius: 0;
-      color: var(--ink);
-      text-decoration: none;
-      font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
-      font-weight: 500;
-      font-size: calc(var(--u) * 20.2);
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      transition: background-color .2s ease, color .2s ease;
-    }
-    .btn svg {
-      width: calc(var(--u) * 24);
-      height: calc(var(--u) * 24);
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.6;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-    .btn:hover { background: var(--ink); color: #000; }
-
-    .email {
-      margin-top: calc(var(--u) * 25);
-      font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
-      font-weight: 500;
-      font-size: calc(var(--u) * 17.8);
-      line-height: calc(var(--u) * 24);
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-    }
-    .email a { color: inherit; text-decoration: none; }
+    @font-face {font-family:Newsreader;src:url('/fonts/newsreader.woff2') format('woff2');font-weight:200 800;font-display:swap}
+    * {box-sizing:border-box}
+    html {background:#fff;color:#171717}
+    body {margin:0;min-height:100svh;display:grid;place-items:center;padding:clamp(20px,6vw,84px);font-family:Newsreader,Georgia,serif;-webkit-font-smoothing:antialiased}
+    main {width:100%;max-width:1260px;min-height: min(660px, calc(100svh - 168px));border:1px solid #e8e8e8;border-radius:9px;display:grid;place-items:center;padding:clamp(32px,9vw,124px) 24px}
+    .content {width:100%;max-width:520px;font-size:clamp(18px,1.65vw,22px);line-height:1.35}
+    h1 {font-size:1.4em;font-weight:400;line-height:1.15;margin:0 0 4px}
+    p {margin:0}
+    .intro {margin-top:36px}
+    .intro p + p {margin-top:20px}
+    .btn {display:inline-block;margin-top:28px;background:#111;color:white;text-decoration:none;border-radius:7px;padding:12px 20px;font-size:1em;line-height:1.2;transition:background .15s}
+    .btn:hover {background:#363636}
+    .btn:focus-visible {outline:2px solid #555;outline-offset:4px}
+    @media(max-width:600px){body{padding:16px}main{min-height:calc(100svh - 32px);padding:40px 24px}.intro{margin-top:30px}}
   </style>
 </head>
 <body>
   <main>
-    <img class="logo" src="/logo.png" alt="">
-    <h1>Sales calls worth your time, booked for you,<br>free for 30 days to see the quality.</h1>
-    <a class="btn" href="mailto:contact@bringdealflow.com">Contact
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
-    </a>
-    <p class="email"><a href="mailto:contact@bringdealflow.com">contact@bringdealflow.com</a></p>
+    <section class="content" aria-label="BringDealFlow">
+      <h1>BringDealFlow</h1>
+      <p>Sales calls, booked for you.</p>
+      <div class="intro">
+        <p>We find people who may want what you sell.</p>
+        <p>Then we book calls right on your calendar.</p>
+      </div>
+      <a class="btn" href="mailto:contact@bringdealflow.com?subject=My%205%20free%20sales%20calls">Claim my 5 free sales calls</a>
+    </section>
   </main>
 </body>
 </html>
