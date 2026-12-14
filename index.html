@@ -44,6 +44,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body { background: #f4f1ea; }
+    body, .btn { font-family: "Geist", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
 
     body {
       color: var(--ink);
@@ -61,10 +62,10 @@
     }
 
     h1 {
-      max-width: 860px;
+      max-width: 900px;
       font-family: "Geist", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
       font-weight: 600;
-      font-size: clamp(22px, 2.9vw, 32px);
+      font-size: clamp(24px, 3vw, 34px);
       line-height: 1.28;
       letter-spacing: -0.025em;
       text-wrap: balance;
@@ -80,6 +81,47 @@
       color: var(--ink-soft);
       text-wrap: pretty;
     }
+
+
+    .eyebrow {
+      font-weight: 500; font-size: 13px; color: var(--ink-soft); margin-bottom: 18px;
+    }
+    .steps {
+      width: min(100%, 900px);
+      margin-top: clamp(36px, 5vw, 52px);
+      padding: 12px;
+      border-radius: 36px;
+      background:
+        radial-gradient(60% 80% at 15% 20%, #8fb23a 0%, rgba(143,178,58,0) 70%),
+        radial-gradient(55% 70% at 85% 30%, #5d8a22 0%, rgba(93,138,34,0) 70%),
+        radial-gradient(70% 60% at 50% 100%, #c9c46a 0%, rgba(201,196,106,0) 75%),
+        #4f7a1c;
+    }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; text-align: left; }
+    .col {
+      display: flex; flex-direction: column;
+      border-radius: 24px;
+      background: rgba(255,255,255,.78);
+      -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    }
+    .card { border-radius: 24px; background: #fff; padding: 20px; box-shadow: 0 1px 0 rgba(0,0,0,.04); }
+    .col.dark .card { background: #1f1d1c; color: #fff; box-shadow: 0 0 0 2px rgba(255,255,255,.9); }
+    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; }
+    .ico { width: 30px; height: 30px; border-radius: 8px; background: #f2f1ef; display: grid; place-items: center; }
+    .col.dark .ico { background: rgba(255,255,255,.12); }
+    .ico svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .badge { font-size: 11px; font-weight: 500; padding: 5px 9px; border-radius: 7px; background: rgba(255,255,255,.14); }
+    .card h2 { font-size: 16px; font-weight: 500; letter-spacing: -0.01em; margin-bottom: 18px; }
+    .card .big { font-size: 20px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 14px; min-height: 48px; }
+    .card p { font-size: 12.5px; line-height: 1.5; opacity: .75; min-height: 56px; margin-bottom: 14px; }
+    .btn {
+      display: block; text-align: center; text-decoration: none; font-size: 12px; font-weight: 500;
+      padding: 11px 12px; border-radius: 9px; background: #1f1d1c; color: #fff;
+    }
+    .col.dark .btn { background: #f4f1ea; color: #1f1d1c; }
+    .list { list-style: none; padding: 16px 20px 20px; display: grid; gap: 10px; font-size: 12.5px; }
+    .list li { display: flex; gap: 9px; align-items: center; }
+    .list svg { width: 13px; height: 13px; flex: none; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: .7; }
 
     .booking {
       width: min(100%, 900px);
@@ -109,15 +151,20 @@
     .fine a:hover { color: var(--ink); }
     a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 
-    @media (max-width: 640px) {
+    @media (max-width: 760px) {
+      .grid { grid-template-columns: 1fr; }
+      .card .big, .card p { min-height: 0; }
       .booking iframe { height: 840px; }
     }
   </style>
 </head>
 <body>
   <main>
+    <p class="eyebrow">How it works</p>
     <h1>We book sales calls that are worth your time.<br>Your first couple calls are free to see the quality.</h1>
-    <p class="about">We find the right people, reach out, follow up, and answer replies. Then the calls show up on your calendar. We cover the cost of your first calls.</p>
+    <p class="about">We find the right people, reach out, follow up, and answer replies. Then the calls show up on your calendar.</p>
+
+    <section class="steps" aria-label="How it works"><div class="grid"><div class="col"><div class="card"><div class="top"><span class="ico"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg></span></div><h2>Find</h2><div class="big">The right people</div><p>We find the people who should be talking to you.</p><a class="btn" href="#book">Book a call</a></div><ul class="list"><li><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 5"/></svg>Target list built</li><li><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 5"/></svg>Contacts checked</li><li><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 5"/></svg>Matched to your buyer</li></ul></div><div class="col dark"><div class="card"><div class="top"><span class="ico"><svg viewBox="0 0 16 16"><path d="M14 2L7 9M14 2l-4.5 12L7 9 2 6.5 14 2z"/></svg></span><span class="badge">First calls free</span></div><h2>Reach out</h2><div class="big">We handle outreach</div><p>We write, send, follow up, and answer replies.</p><a class="btn" href="#book">Book a call</a></div><ul class="list"><li><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 5"/></svg>Messages written</li><li><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 5"/></svg>Follow-ups sent</li><li><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 5"/></svg>Replies answered</li></ul></div><div class="col"><div class="card"><div class="top"><span class="ico"><svg viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 7h12M5.5 1.5v3M10.5 1.5v3"/></svg></span></div><h2>Book</h2><div class="big">Calls on your calendar</div><p>Good calls land on your calendar. We cover your first calls.</p><a class="btn" href="#book">Book a call</a></div><ul class="list"><li><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 5"/></svg>Calls worth your time</li><li><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 5"/></svg>On your calendar</li><li><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 5"/></svg>First calls covered</li></ul></div></div></section>
 
     <section class="booking" id="book" aria-label="Book a call">
       <iframe
