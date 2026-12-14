@@ -30,8 +30,8 @@
 
     :root {
       --ink: #f3ede3;
-      /* 1 unit = 1px of the 1122px-wide reference composition */
-      --u: clamp(0.34px, calc(100vw / 1122), 0.7px);
+      --ink-soft: rgba(243, 237, 227, 0.66);
+      --line: rgba(243, 237, 227, 0.16);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -41,10 +41,6 @@
     body {
       color: var(--ink);
       min-height: 100svh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding-bottom: 9.6svh;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
@@ -54,75 +50,88 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
+      padding: clamp(56px, 11svh, 120px) 20px 72px;
     }
 
     .logo {
       display: block;
-      width: calc(var(--u) * 98);
-      height: calc(var(--u) * 112);
-      margin-bottom: calc(var(--u) * 59);
+      width: clamp(56px, 6.5vw, 72px);
+      aspect-ratio: 98 / 112;
+      height: auto;
+      margin-bottom: clamp(24px, 3.6vw, 36px);
     }
 
     h1 {
+      max-width: 780px;
       font-family: "Newsreader", Georgia, "Times New Roman", serif;
       font-weight: 400;
-      font-size: calc(var(--u) * 56.8);
-      line-height: calc(var(--u) * 62);
+      font-size: clamp(22px, 3.1vw, 34px);
+      line-height: 1.28;
       letter-spacing: 0;
       font-optical-sizing: auto;
-      white-space: nowrap;
+      text-wrap: balance;
     }
 
-    .btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: calc(var(--u) * 18);
-      width: calc(var(--u) * 344);
-      height: calc(var(--u) * 73);
-      margin-top: calc(var(--u) * 97);
-      border: calc(var(--u) * 2) solid var(--ink);
-      border-radius: 0;
-      color: var(--ink);
-      text-decoration: none;
+    .about {
+      max-width: 560px;
+      margin-top: 20px;
       font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
-      font-weight: 500;
-      font-size: calc(var(--u) * 20.2);
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      transition: background-color .2s ease, color .2s ease;
+      font-weight: 400;
+      font-size: clamp(14px, 1.2vw, 15.5px);
+      line-height: 1.7;
+      color: var(--ink-soft);
+      text-wrap: pretty;
     }
-    .btn svg {
-      width: calc(var(--u) * 24);
-      height: calc(var(--u) * 24);
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.6;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-    .btn:hover { background: var(--ink); color: #000; }
 
-    .email {
-      margin-top: calc(var(--u) * 25);
+    .booking {
+      width: min(100%, 900px);
+      margin-top: clamp(40px, 6vw, 56px);
+      border: 1px solid var(--line);
+      background: #000;
+    }
+    .booking iframe {
+      display: block;
+      width: 100%;
+      height: 720px;
+      border: 0;
+      background: #000;
+    }
+
+    .fine {
+      margin-top: 24px;
       font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
       font-weight: 500;
-      font-size: calc(var(--u) * 17.8);
-      line-height: calc(var(--u) * 24);
+      font-size: 12px;
+      line-height: 1.6;
       letter-spacing: 0.14em;
       text-transform: uppercase;
+      color: var(--ink-soft);
     }
-    .email a { color: inherit; text-decoration: none; }
+    .fine a { color: inherit; text-decoration: none; }
+    .fine a:hover { color: var(--ink); }
+
+    @media (max-width: 640px) {
+      .booking iframe { height: 840px; }
+    }
   </style>
 </head>
 <body>
   <main>
     <img class="logo" src="/logo.png" alt="">
-    <h1>Sales calls worth your time, booked for you,<br>free for 30 days to see the quality.</h1>
-    <a class="btn" href="https://cal.com/bring-dealflow-fx6lmy/partnership-discussion" target="_blank" rel="noopener noreferrer">Contact
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
-    </a>
-    <p class="email"><a href="mailto:contact@bringdealflow.com">contact@bringdealflow.com</a></p>
+    <h1>Sales calls worth your time, booked for you, free for 30 days to see the quality.</h1>
+    <p class="about">We run your outreach from start to finish, including prospecting, messaging, follow-ups and replies, and book qualified sales calls directly onto your calendar. We cover every cost during the 30 days.</p>
+
+    <section class="booking" id="book" aria-label="Book a call">
+      <iframe
+        src="https://cal.com/bring-dealflow-fx6lmy/partnership-discussion?embed=true&layout=month_view&theme=dark"
+        title="Book a call with bringdealflow"
+        loading="lazy"></iframe>
+    </section>
+
+    <p class="fine">
+      <a href="https://cal.com/bring-dealflow-fx6lmy/partnership-discussion" target="_blank" rel="noopener noreferrer">Open booking calendar in a new tab</a><br>
+      <a href="mailto:contact@bringdealflow.com">contact@bringdealflow.com</a>
+    </p>
   </main>
 </body>
 </html>
