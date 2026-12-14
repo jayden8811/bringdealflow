@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>bringdealflow</title>
-  <meta name="description" content="Sales calls, booked for you. Get your first five sales calls free.">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Sales calls worth your time, booked for you, free for 30 days to see the quality.">
+  <meta name="theme-color" content="#000000">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
@@ -13,30 +13,116 @@
   <link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <style>
-@font-face{font-family:Newsreader;src:url('/fonts/newsreader.woff2') format('woff2');font-weight:200 800;font-display:swap}
-@font-face{font-family:Inter;src:url('/fonts/inter.woff2') format('woff2');font-weight:100 900;font-display:swap}
-*{box-sizing:border-box}html{background:#fff;color:#171717;scroll-behavior:smooth}body{margin:0;padding:clamp(16px,6vw,80px);font-family:Newsreader,Georgia,serif;-webkit-font-smoothing:antialiased}main{max-width:1260px;margin:auto;border:1px solid #e8e8e8;border-radius:7px;padding:clamp(40px,9vw,120px) 24px 60px}.content{max-width:520px;margin:auto;font-size:19px;line-height:1.4}h1{font-size:1em;font-weight:400;margin:0}p{margin:0}.intro{margin-top:34px}.intro p+p{margin-top:16px}.cta{display:inline-block;background:#111;color:white;text-decoration:none;border-radius:7px;padding:11px 17px;margin-top:24px}.booking{max-width:900px;margin:38px auto 0;border:1px solid #dcdde0;border-radius:10px;overflow:hidden;font-family:Inter,Arial,sans-serif;font-size:14px}.steps{display:flex;justify-content:center;gap:22px;padding:15px;border-bottom:1px solid #dcdde0;color:#757982}.steps .active{color:#141414;font-weight:600}.columns{display:grid;grid-template-columns:1fr 1fr}.form{padding:25px;border-right:1px solid #dcdde0}h2{font-size:21px;margin:0 0 10px;font-weight:600}.form p{line-height:1.5;color:#565a63;margin-bottom:20px}label{display:block;font-size:12px;font-weight:500;margin-bottom:6px}input{width:100%;padding:12px;border:1px solid #c9ccd2;background:#fafafa;border-radius:7px;font:inherit;color:#171717}input:focus{outline:2px solid #333;outline-offset:1px}.field{margin-bottom:14px}.names{display:grid;grid-template-columns:1fr 1fr;gap:10px}button{width:100%;border:0;border-radius:7px;background:#111;color:white;padding:13px;font:inherit;cursor:pointer}button:disabled{opacity:.6;cursor:wait}.form .notice{font-size:11px;margin:12px 0 0}.calendar{position:relative;padding:25px;color:#92959d;min-height:320px}.month{font-size:17px;margin-bottom:20px}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:14px 5px;text-align:center}.days span{font-size:12px}.lock{position:absolute;inset:0;display:grid;place-items:center;background:#ffffffa6;padding:24px}.lock p{border:1px solid #dcdde0;background:white;color:#242424;border-radius:7px;padding:16px;text-align:center;box-shadow:0 4px 12px #0000000b;max-width:250px}.error{color:#b42318!important;margin-top:10px!important;font-size:12px}.scheduler{padding:12px;min-height:650px}.scheduler a{color:#333;display:inline-block;margin:12px}.scheduler iframe{width:100%;height:780px;border:0}[hidden]{display:none!important}@media(max-width:650px){body{padding:12px}main{padding:45px 16px 20px}.columns{grid-template-columns:1fr}.form{border-right:0}.calendar{display:none}.steps{font-size:12px;gap:12px}.scheduler{padding:0}.scheduler iframe{height:950px}}
+    @font-face {
+      font-family: "Newsreader";
+      src: url("/fonts/newsreader.woff2") format("woff2");
+      font-weight: 200 800;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Inter";
+      src: url("/fonts/inter.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --ink: #f3ede3;
+      /* 1 unit = 1px of the 1122px-wide reference composition */
+      --u: clamp(0.34px, calc(100vw / 1122), 0.7px);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body { background: #000; }
+
+    body {
+      color: var(--ink);
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-bottom: 9.6svh;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    main {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .logo {
+      display: block;
+      width: calc(var(--u) * 98);
+      height: calc(var(--u) * 112);
+      margin-bottom: calc(var(--u) * 59);
+    }
+
+    h1 {
+      font-family: "Newsreader", Georgia, "Times New Roman", serif;
+      font-weight: 400;
+      font-size: calc(var(--u) * 56.8);
+      line-height: calc(var(--u) * 62);
+      letter-spacing: 0;
+      font-optical-sizing: auto;
+      white-space: nowrap;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: calc(var(--u) * 18);
+      width: calc(var(--u) * 344);
+      height: calc(var(--u) * 73);
+      margin-top: calc(var(--u) * 97);
+      border: calc(var(--u) * 2) solid var(--ink);
+      border-radius: 0;
+      color: var(--ink);
+      text-decoration: none;
+      font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+      font-weight: 500;
+      font-size: calc(var(--u) * 20.2);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      transition: background-color .2s ease, color .2s ease;
+    }
+    .btn svg {
+      width: calc(var(--u) * 24);
+      height: calc(var(--u) * 24);
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .btn:hover { background: var(--ink); color: #000; }
+
+    .email {
+      margin-top: calc(var(--u) * 25);
+      font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+      font-weight: 500;
+      font-size: calc(var(--u) * 17.8);
+      line-height: calc(var(--u) * 24);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .email a { color: inherit; text-decoration: none; }
   </style>
 </head>
-<body><main>
-<section class="content">
-<h1>BringDealFlow</h1><p>Sales calls, booked for you.</p>
-<div class="intro"><p>We find people who may want what you sell.</p><p>Then we book calls right on your calendar.</p></div>
-<a class="cta" href="#booking">Claim my 5 free sales calls</a>
-</section>
-<section class="booking" id="booking" aria-label="Book a partnership discussion">
-<div class="steps"><span id="step1" class="active">● Fill out the form</span><span id="step2">● Pick a time</span></div>
-<div class="columns" id="capture"><form class="form" id="lead-form">
-<h2>Let's work together.</h2><p>Tell us how to reach you. Then pick a time to talk.</p>
-<div class="field"><label for="phone">Phone number *</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+1 (555) 000-0000" required maxlength="40"></div>
-<div class="names"><div class="field"><label for="first">First name *</label><input id="first" name="first" autocomplete="given-name" required maxlength="80"></div><div class="field"><label for="last">Last name *</label><input id="last" name="last" autocomplete="family-name" required maxlength="80"></div></div>
-<div hidden aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
-<button type="submit">Continue →</button><p class="notice">By continuing, you agree that BringDealFlow may save your contact details and contact you about this request, even if you do not book.</p><p class="error" id="error" role="alert" hidden></p>
-</form><div class="calendar" aria-hidden="true"><div class="month" id="month"></div><div class="days" id="days"></div><div class="lock"><p>Please fill out the form before choosing a time.</p></div></div></div>
-<div class="scheduler" id="scheduler" hidden><div id="cal-inline" style="width:100%;min-height:650px;overflow:auto"></div><a id="fallback" target="_blank" rel="noopener noreferrer">Open booking calendar in a new tab ↗</a></div>
-</section></main>
-<script>
-const now=new Date();document.getElementById('month').textContent=now.toLocaleDateString('en-US',{month:'long',year:'numeric'});const days=document.getElementById('days');for(const d of ['SUN','MON','TUE','WED','THU','FRI','SAT',...Array(new Date(now.getFullYear(),now.getMonth(),1).getDay()).fill(''),...Array.from({length:new Date(now.getFullYear(),now.getMonth()+1,0).getDate()},(_,i)=>i+1)]){const s=document.createElement('span');s.textContent=d;days.append(s)}
-const form=document.getElementById('lead-form');const err=document.getElementById('error');const btn=form.querySelector('button');
-form.addEventListener('submit',async e=>{e.preventDefault();err.hidden=true;const data=Object.fromEntries(new FormData(form));if(data.phone.replace(/\D/g,'').length<7){err.textContent='Please enter a valid phone number.';err.hidden=false;return}btn.disabled=true;btn.textContent='Saving…';try{const response=await fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});if(!response.ok)throw Error('Save failed');document.getElementById('capture').hidden=true;document.getElementById('scheduler').hidden=false;document.getElementById('step1').classList.remove('active');document.getElementById('step2').classList.add('active');const url=new URL('https://cal.com/bring-dealflow-fx6lmy/partnership-discussion');url.searchParams.set('name',data.first+' '+data.last);document.getElementById('fallback').href=url.href;const frame=document.createElement('iframe');frame.title='Choose a time for your partnership discussion';url.searchParams.set('embed','true');frame.src=url.href;document.getElementById('cal-inline').append(frame);document.getElementById('booking').scrollIntoView({block:'start',behavior:'smooth'});}catch(e){err.textContent='We could not save your details. Please try again.';err.hidden=false;btn.disabled=false;btn.textContent='Continue →';}});
-</script></body></html>
+<body>
+  <main>
+    <img class="logo" src="/logo.png" alt="">
+    <h1>Sales calls worth your time, booked for you,<br>free for 30 days to see the quality.</h1>
+    <a class="btn" href="mailto:contact@bringdealflow.com">Contact
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+    </a>
+    <p class="email"><a href="mailto:contact@bringdealflow.com">contact@bringdealflow.com</a></p>
+  </main>
+</body>
+</html>
