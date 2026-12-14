@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>bringdealflow | We book sales calls that are worth your time</title>
   <meta name="description" content="We book sales calls that are worth your time. Your first couple calls are free to see the quality.">
-  <meta name="theme-color" content="#f4f1ea">
+  <meta name="theme-color" content="#ffffff">
   <meta name="color-scheme" content="light">
   <link rel="canonical" href="https://bringdealflow.com/">
   <meta property="og:type" content="website">
@@ -43,7 +43,7 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    html, body { background: #f4f1ea; }
+    html, body { background: #ffffff; }
     body, .btn { font-family: "Geist", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
 
     body {
@@ -118,7 +118,7 @@
       display: block; text-align: center; text-decoration: none; font-size: 12px; font-weight: 500;
       padding: 11px 12px; border-radius: 9px; background: #1f1d1c; color: #fff;
     }
-    .col.dark .btn { background: #f4f1ea; color: #1f1d1c; }
+    .col.dark .btn { background: #ffffff; color: #1f1d1c; }
     .list { list-style: none; padding: 16px 20px 20px; display: grid; gap: 10px; font-size: 12.5px; }
     .list li { display: flex; gap: 9px; align-items: center; }
     .list svg { width: 13px; height: 13px; flex: none; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: .7; }
@@ -129,7 +129,8 @@
       border: 1px solid var(--line);
       background: #fff;
     }
-    .booking iframe {
+    .cal { border-radius: 24px; overflow: hidden; background: #fff; }
+    .cal iframe {
       display: block;
       width: 100%;
       height: 720px;
@@ -154,23 +155,23 @@
     @media (max-width: 760px) {
       .grid { grid-template-columns: 1fr; }
       .card .big, .card p { min-height: 0; }
-      .booking iframe { height: 840px; }
+      .cal iframe { height: 840px; }
     }
   </style>
 </head>
 <body>
   <main>
-    <p class="eyebrow">How it works</p>
+    <p class="eyebrow">Book a call</p>
     <h1>We book sales calls that are worth your time.<br>Your first couple calls are free to see the quality.</h1>
     <p class="about">We find the right people, reach out, follow up, and answer replies. Then the calls show up on your calendar.</p>
 
-    <section class="steps" aria-label="How it works"><div class="grid"><div class="col"><div class="card"><div class="top"><span class="ico"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg></span></div><h2>Find</h2><div class="big">The right people</div><p>We find the people who should be talking to you.</p><a class="btn" href="#book">Book a call</a></div><ul class="list"><li><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 5"/></svg>Target list built</li><li><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 5"/></svg>Contacts checked</li><li><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 5"/></svg>Matched to your buyer</li></ul></div><div class="col dark"><div class="card"><div class="top"><span class="ico"><svg viewBox="0 0 16 16"><path d="M14 2L7 9M14 2l-4.5 12L7 9 2 6.5 14 2z"/></svg></span><span class="badge">First calls free</span></div><h2>Reach out</h2><div class="big">We handle outreach</div><p>We write, send, follow up, and answer replies.</p><a class="btn" href="#book">Book a call</a></div><ul class="list"><li><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 5"/></svg>Messages written</li><li><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 5"/></svg>Follow-ups sent</li><li><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 5"/></svg>Replies answered</li></ul></div><div class="col"><div class="card"><div class="top"><span class="ico"><svg viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 7h12M5.5 1.5v3M10.5 1.5v3"/></svg></span></div><h2>Book</h2><div class="big">Calls on your calendar</div><p>Good calls land on your calendar. We cover your first calls.</p><a class="btn" href="#book">Book a call</a></div><ul class="list"><li><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 5"/></svg>Calls worth your time</li><li><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 5"/></svg>On your calendar</li><li><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 5"/></svg>First calls covered</li></ul></div></div></section>
-
-    <section class="booking" id="book" aria-label="Book a call">
-      <iframe
-        src="https://cal.com/bring-dealflow-fx6lmy/partnership-discussion?embed=true&layout=month_view&theme=light"
-        title="Book a call with bringdealflow"
-        loading="lazy"></iframe>
+    <section class="steps" id="book" aria-label="Book a call">
+      <div class="cal">
+        <iframe
+          src="https://cal.com/bring-dealflow-fx6lmy/partnership-discussion?embed=true&layout=month_view&theme=light"
+          title="Book a call with bringdealflow"
+          loading="lazy"></iframe>
+      </div>
     </section>
 
     <p class="fine">
