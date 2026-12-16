@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>BringDealFlow | Fill your pipeline with qualified buyers</title>
   <meta name="description" content="Done-for-you outreach that puts qualified sales calls on your calendar. Get 3 qualified calls, free.">
   <meta name="theme-color" content="#1a1b1d">
@@ -145,6 +145,41 @@
 
     @media (max-width: 960px) { .how { grid-template-columns: 1fr; } .hero { grid-template-columns: 1fr; min-height: 0; padding-top: 40px; } .brand { font-size: 20px; } }
     @media (max-width: 520px) { .row { grid-template-columns: 1fr; } .pill { padding: 11px 16px; font-size: 14px; } .chip { padding: 12px 18px; font-size: 15px; } }
+
+    html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+    .brand, .pill { white-space: nowrap; }
+    @media (hover: none) {
+      .step:hover, .js .step.reveal.in:hover { transform: none; background: rgba(255,255,255,.03); border-color: var(--line); }
+      .go:hover { transform: none; }
+    }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 40px, 1280px); }
+      header { padding: 18px 0 16px; }
+      .glow { animation: none; }
+      .panel { -webkit-backdrop-filter: none; backdrop-filter: none; background: linear-gradient(160deg, rgba(255,255,255,.1), rgba(255,255,255,.05)); border-radius: 28px; padding: 22px 18px 20px; }
+      .panel h2 { margin-left: 2px; font-size: 25px; }
+      .lead { margin: -14px 2px 18px; font-size: 15px; }
+      .hero { gap: 28px; padding: 28px 0 24px; }
+      .hero .sub { margin-top: 18px; }
+      input, .go { font-size: 16px; }
+      input { height: 52px; }
+      .go { height: 58px; }
+      .how-title { padding: 36px 0 24px; }
+      .how { padding-bottom: 40px; gap: 12px; }
+      .step { padding: 22px; }
+      .faq { padding-top: 8px; }
+      .faq h2 { margin-bottom: 24px; }
+      .qa summary { padding: 20px 2px; }
+      .qa p { padding: 0 8px 22px 2px; font-size: 15.5px; }
+      .foot { flex-direction: column; gap: 8px; padding: 24px 0 calc(32px + env(safe-area-inset-bottom)); }
+    }
+    @media (max-width: 380px) {
+      .brand { font-size: 18px; gap: 10px; }
+      .pill { padding: 10px 14px; font-size: 14px; gap: 6px; }
+      .pill svg { width: 16px; height: 16px; }
+      h1 { font-size: 32px; }
+    }
+    @media (max-width: 340px) { .pill svg { display: none; } .brand { font-size: 17px; } }
   </style>
 </head>
 <body>
