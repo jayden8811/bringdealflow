@@ -180,6 +180,21 @@
       h1 { font-size: 32px; }
     }
     @media (max-width: 340px) { .pill svg { display: none; } .brand { font-size: 17px; } }
+
+    .cta-m { display: none; }
+    #claim { scroll-margin-top: 16px; }
+    @media (max-width: 760px) {
+      .hero { padding: 0 0 24px; gap: 0; }
+      .hero > section:first-child { min-height: calc(100svh - 92px); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 24px 0 40px; }
+      .hero h1 { max-width: 12em; text-wrap: balance; }
+      .hero .sub { margin-left: auto; margin-right: auto; max-width: 30em; }
+      .cta-m { display: inline-flex; align-items: center; gap: 10px; margin-top: 32px; padding: 16px 28px; border-radius: 999px; background: linear-gradient(180deg, #f6f6f6, #d4d4d4); color: #111; font-size: 16px; font-weight: 500; text-decoration: none; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+      .cta-m svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+      .panel { margin-top: 8px; text-align: center; }
+      .panel h2, .lead { margin-left: 0; margin-right: 0; }
+      .lead { margin-top: -10px; }
+      .step { text-align: center; }
+    }
   </style>
 </head>
 <body>
@@ -194,6 +209,7 @@
       <section>
         <h1>Fill your pipeline<br>with qualified buyers.</h1>
         <p class="sub">A hands-on team that finds your ideal buyers, reaches out for you, and puts qualified calls on your calendar.</p>
+        <a class="cta-m" href="#claim">Get My Free Calls <svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
       </section>
 
       <section class="panel" id="claim" aria-label="Claim your free calls">
