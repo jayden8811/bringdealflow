@@ -166,6 +166,7 @@
         <form id="f" novalidate>
           <div class="row"><input name="first" placeholder="First Name" autocomplete="given-name" required><input name="email" type="email" placeholder="Work Email" autocomplete="email" required></div>
           <div class="row"><input name="site" placeholder="Company Website" autocomplete="url" inputmode="url" required><input name="phone" type="tel" placeholder="Phone Number" autocomplete="tel" inputmode="tel" required></div>
+          <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;width:1px;height:1px" aria-hidden="true">
           <button class="go" type="submit">Get My Free Calls <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
           <p class="note">No obligation. Next, you'll pick a time for a quick intro call.</p>
           <p class="legal">By submitting, you agree to receive messages about our services.</p>
@@ -227,7 +228,18 @@
         if (bad) { f.querySelector('[style*="255,120,120"]').focus(); return; }
         var notes = 'Website: ' + v('site') + '\nPhone: ' + v('phone');
         var q = new URLSearchParams({ name: v('first'), email: v('email'), notes: notes });
-        window.location.href = "https://cal.com/bring-dealflow-fx6lmy/partnership-discussion?" + q.toString();
+        var url = "https://cal.com/bring-dealflow-fx6lmy/partnership-discussion?" + q.toString();
+        var btn = f.querySelector('.go'); btn.disabled = true; btn.firstChild.nodeValue = 'Sending... ';
+        // Leads are emailed to you via Web3Forms. Paste your access key below.
+        var KEY = 'PASTE_WEB3FORMS_ACCESS_KEY';
+        var go = function () { window.location.href = url; };
+        if (KEY.indexOf('PASTE') === 0 || v('botcheck')) { go(); return; }
+        var ctl = new AbortController(); var t = setTimeout(function () { ctl.abort(); }, 6000);
+        fetch('https://api.web3forms.com/submit', {
+          method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, signal: ctl.signal,
+          body: JSON.stringify({ access_key: KEY, subject: 'New BringDealFlow lead: ' + v('first'), from_name: 'BringDealFlow site',
+            name: v('first'), email: v('email'), website: v('site'), phone: v('phone'), botcheck: '' })
+        }).catch(function () {}).then(function () { clearTimeout(t); go(); });
       });
     })();
   </script>
