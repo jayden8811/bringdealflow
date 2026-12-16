@@ -62,14 +62,14 @@
     .pill svg, .chip svg, .go svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
     .hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(32px, 5vw, 80px); align-items: center; min-height: calc(100svh - 102px); padding: 48px 0 56px; }
-    h1 { font-weight: 500; font-size: clamp(38px, 4.3vw, 66px); line-height: 1.06; letter-spacing: -0.035em; }
-    .sub { margin-top: 28px; max-width: 620px; font-size: clamp(18px, 1.7vw, 26px); line-height: 1.4; color: var(--muted); letter-spacing: -0.01em; }
+    h1 { font-weight: 500; font-size: clamp(34px, 3.9vw, 60px); line-height: 1.06; letter-spacing: -0.035em; }
+    .sub { margin-top: 28px; max-width: 620px; font-size: clamp(16px, 1.5vw, 23px); line-height: 1.4; color: var(--muted); letter-spacing: -0.01em; }
     .trust { margin-top: 22px; font-size: 16px; color: rgba(244,244,245,.5); }
     .chips { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 44px; }
     .chip { display: inline-flex; align-items: center; gap: 12px; padding: 16px 24px; border-radius: 999px; background: rgba(255,255,255,.05); border: 1px solid var(--line); font-size: 17px; }
 
     .panel {
-      border-radius: 36px; padding: clamp(24px, 3vw, 40px);
+      border-radius: 36px; padding: clamp(22px, 2.6vw, 34px);
       background: linear-gradient(160deg, rgba(255,255,255,.11), rgba(255,255,255,.04));
       border: 1px solid rgba(255,255,255,.12);
       box-shadow: 0 30px 80px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.08);
@@ -81,11 +81,11 @@
     .step span { font-size: 13px; color: rgba(244,244,245,.45); letter-spacing: .08em; }
     .step h3 { margin: 14px 0 8px; font-size: 20px; font-weight: 500; letter-spacing: -0.02em; }
     .step p { font-size: 15px; line-height: 1.5; color: var(--muted); }
-    .panel h2 { text-wrap: balance; font-size: clamp(28px, 2.6vw, 38px); font-weight: 500; letter-spacing: -0.03em; margin: 4px 0 26px 8px; }
+    .panel h2 { text-wrap: balance; font-size: clamp(24px, 2.2vw, 33px); font-weight: 500; letter-spacing: -0.03em; margin: 4px 0 26px 8px; }
     form { display: grid; gap: 16px; }
     .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     input {
-      width: 100%; height: 58px; padding: 0 24px; border-radius: 16px; font: inherit; font-size: 17px; color: var(--text);
+      width: 100%; height: 54px; padding: 0 24px; border-radius: 16px; font: inherit; font-size: 17px; color: var(--text);
       background: rgba(255,255,255,.04); border: 1px solid var(--line); outline: none; transition: border-color .2s, background .2s;
     }
     input::placeholder { color: rgba(244,244,245,.7); }
@@ -95,7 +95,7 @@
     .phone .cc { display: flex; align-items: center; padding: 0 22px 0 24px; border-right: 1px solid var(--line); font-size: 17px; font-weight: 500; }
     .phone input { border: 0; background: transparent; }
     .go {
-      margin-top: 8px; height: 68px; border: 0; border-radius: 999px; cursor: pointer; font: inherit; font-size: 19px; font-weight: 500; color: #111;
+      margin-top: 6px; height: 62px; border: 0; border-radius: 999px; cursor: pointer; font: inherit; font-size: 19px; font-weight: 500; color: #111;
       background: linear-gradient(180deg, #f6f6f6, #d4d4d4); display: flex; align-items: center; justify-content: center; gap: 12px;
       box-shadow: 0 8px 24px rgba(0,0,0,.25); transition: transform .15s, filter .2s;
     }
@@ -120,6 +120,26 @@
     .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
     .js .reveal.in { opacity: 1; transform: none; }
     @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; transition: none; } }
+
+    .legal { text-align: center; font-size: 11.5px; line-height: 1.4; color: rgba(244,244,245,.32); margin-top: -4px; }
+    .how-title { max-width: none; text-align: center; font-size: clamp(30px, 3.6vw, 48px); font-weight: 500; letter-spacing: -0.035em; padding: 56px 0 36px; }
+    .glow { position: fixed; inset: -25%; z-index: 0; pointer-events: none; background: radial-gradient(32% 32% at 30% 45%, rgba(255,255,255,.055), transparent 70%), radial-gradient(28% 28% at 75% 25%, rgba(255,255,255,.04), transparent 70%); animation: drift 22s ease-in-out infinite alternate; }
+    .wrap { position: relative; z-index: 1; }
+    @keyframes drift { from { transform: translate3d(-3%, -2%, 0) scale(1); } to { transform: translate3d(4%, 3%, 0) scale(1.08); } }
+    @keyframes rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+    @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+    header { animation: fade .8s ease both; }
+    .hero h1 { animation: rise .9s .1s cubic-bezier(.2,.7,.2,1) both; }
+    .hero .sub { animation: rise .9s .25s cubic-bezier(.2,.7,.2,1) both; }
+    .panel { animation: rise 1s .35s cubic-bezier(.2,.7,.2,1) both; }
+    .go svg { transition: transform .2s; } .go:hover svg { transform: translateX(4px); }
+    .go { transition: transform .2s, filter .2s, box-shadow .2s; } .go:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(0,0,0,.35); }
+    .step { transition: opacity .7s ease, transform .35s ease, border-color .3s, background .3s; }
+    .step:hover { transform: translateY(-5px); border-color: rgba(255,255,255,.22); background: rgba(255,255,255,.06); }
+    .js .step.reveal.in:hover { transform: translateY(-5px); }
+    .qa { transition: background .25s; } .qa:hover { background: rgba(255,255,255,.025); }
+    .qa[open] p { animation: rise .4s ease both; }
+    @media (prefers-reduced-motion: reduce) { .glow, header, .hero h1, .hero .sub, .panel, .qa[open] p { animation: none; } }
     a:focus-visible, button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
     @media (max-width: 960px) { .how { grid-template-columns: 1fr; } .hero { grid-template-columns: 1fr; min-height: 0; padding-top: 40px; } .brand { font-size: 20px; } }
@@ -127,6 +147,7 @@
   </style>
 </head>
 <body>
+  <div class="glow" aria-hidden="true"></div>
   <div class="wrap">
     <header>
       <a class="brand" href="/"><span class="mark" aria-hidden="true"><i></i><i></i></span>BringDealFlow</a>
@@ -144,13 +165,15 @@
         <p class="lead">Decision-makers in your target market who want to talk. We cover the cost, you see the quality.</p>
         <form id="f" novalidate>
           <div class="row"><input name="first" placeholder="First Name" autocomplete="given-name" required><input name="email" type="email" placeholder="Work Email" autocomplete="email" required></div>
-          <input name="site" placeholder="Company Website" autocomplete="url" inputmode="url" required>
+          <div class="row"><input name="site" placeholder="Company Website" autocomplete="url" inputmode="url" required><input name="phone" type="tel" placeholder="Phone Number" autocomplete="tel" inputmode="tel" required></div>
           <button class="go" type="submit">Get My Free Calls <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
           <p class="note">No obligation. Next, you'll pick a time for a quick intro call.</p>
+          <p class="legal">By submitting, you agree to receive messages about our services.</p>
         </form>
       </section>
     </main>
 
+    <h2 class="how-title reveal">How it works</h2>
     <section class="how" aria-label="How it works">
       <div class="step reveal"><span>01</span><h3>We find your buyers</h3><p>We research your market and build a list of decision-makers worth your time.</p></div>
       <div class="step reveal"><span>02</span><h3>We reach out for you</h3><p>Calls, email, and follow-ups, handled personally from start to finish.</p></div>
@@ -166,7 +189,7 @@
       <details class="qa reveal"><summary>What do I have to do?<i aria-hidden="true"></i></summary><p>Tell us about your offer and your ideal buyer on a short intro call, then show up to the calls we book. We handle the rest.</p></details>
       <details class="qa reveal"><summary>How do you reach out to people?<i aria-hidden="true"></i></summary><p>Personally, by phone and email, with follow-ups. We also handle replies, so nothing for you to manage.</p></details>
       <details class="qa reveal"><summary>Will you work with my industry?<i aria-hidden="true"></i></summary><p>We work with B2B companies across many industries. The intro call is where we confirm it is a good fit.</p></details>
-      <details class="qa reveal"><summary>How soon will calls start?<i aria-hidden="true"></i></summary><p>It depends on your market and offer. We go over a realistic timeline on the intro call.</p></details>
+      <details class="qa reveal"><summary>How soon will calls start?<i aria-hidden="true"></i></summary><p>We begin outreach within the first 5 business days.</p></details>
       <details class="qa reveal"><summary>Do I need any tools or setup?<i aria-hidden="true"></i></summary><p>No. We use our own systems. Bring your offer and a calendar link.</p></details>
       <details class="qa reveal"><summary>What happens when I submit the form?<i aria-hidden="true"></i></summary><p>You pick a time for a quick intro call. That is the first step to claiming your free calls.</p></details>
     </section>
@@ -196,13 +219,13 @@
         e.preventDefault();
         var d = new FormData(f), v = function (k) { return (d.get(k) || '').toString().trim(); };
         var bad = false;
-        ['first', 'email', 'site'].forEach(function (k) {
-          var el = f.elements[k], ok = v(k) && (k !== 'email' || /^\S+@\S+\.\S+$/.test(v(k)));
+        ['first', 'email', 'site', 'phone'].forEach(function (k) {
+          var el = f.elements[k], ok = v(k) && (k !== 'email' || /^\S+@\S+\.\S+$/.test(v(k))) && (k !== 'phone' || (v(k).replace(/\D/g, '').length >= 7 && v(k).replace(/\D/g, '').length <= 15));
           el.style.borderColor = ok ? '' : 'rgba(255,120,120,.8)';
           if (!ok) bad = true;
         });
         if (bad) { f.querySelector('[style*="255,120,120"]').focus(); return; }
-        var notes = 'Website: ' + v('site');
+        var notes = 'Website: ' + v('site') + '\nPhone: ' + v('phone');
         var q = new URLSearchParams({ name: v('first'), email: v('email'), notes: notes });
         window.location.href = "https://cal.com/bring-dealflow-fx6lmy/partnership-discussion?" + q.toString();
       });
